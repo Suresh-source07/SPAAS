@@ -1,0 +1,14 @@
+# Node dependencies
+node_modules/
+
+# Python virtual environments
+myenv/
+venv/
+.env
+
+# Logs
+*.log
+
+# OS junk
+Thumbs.db
+.DS_Store

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+{% block content %}
+<h2>Sign Up</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Register</button>
+</form>
+{% endblock %}
+</div>

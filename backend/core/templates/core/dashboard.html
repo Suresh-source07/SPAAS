@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  
+</head>
+<body>
+
+  <div class="navbar">
+    <h2>📊 Project Dashboard</h2>
+    <p>Welcome, {{ user.username }}</p>
+  </div>
+
+  <div class="sidebar">
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'student_projects' %}">📁 My Projects</a>
+    <a href="{% url 'submit_project'%}">📝 Submit New Project</a>
+    <a href="{% url 'review_projects'%}">✅ Projects to Review</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <p>Total Projects: {{ total_projects }}</p>
+  <p>Under Review: {{ under_review }}</p>
+  <p>Approved: {{ approved }}</p>
+  <p>Rejected: {{ rejected }}</p>
+  
+
+</body>
+</html>

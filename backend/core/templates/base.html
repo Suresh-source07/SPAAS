@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SPAAS - Student Project Approval and Submission System">
+<meta name="keywords" content="SPAAS, student project, submission, platform">
+<meta name="author" content="SPAAS Team">
+
+  <title>SPAAS Platform</title>
+  {% load static %}
+
+  <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Static CSS Files -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+<link rel="stylesheet" href="{% static 'volt/assets/css/volt.css' %}">
+<link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'volt/assets/css/volt.css' %}">
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  
+
+ 
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <div id="particles-js" class="position-fixed w-100 h-100" style="z-index: -1;"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 shadow-sm">
+    <a class="navbar-brand fw-bold" href="{% url 'home' %}">SPAAS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+          {% if user.role == 'student' %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'submit_project' %}">Submit Project</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'my_projects' %}">My Projects</a></li>
+          {% elif user.role == 'teacher' %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'review_projects' %}">Review Projects</a></li>
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'custom_logout' %}">
+              {% csrf_token %}
+              <button id="logoutBtn">Logout</button>
+          </form>
+          
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Sign Up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Messages -->
+  {% if messages %}
+    <div class="container mt-3" data-aos="fade-down">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <div class="container mt-4 z-1 position-relative" data-aos="fade-up">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5 z-1 position-relative" data-aos="fade-up">
+    <div class="container text-center">
+      <p class="mb-1">© 2025 SPASS Platform. All rights reserved.</p>
+      <p class="mb-0">
+        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+        <a href="#" class="text-white text-decoration-none me-3">Terms</a>
+        <a href="#" class="text-white text-decoration-none">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      AOS.init({ duration: 1000, once: true });
+
+      particlesJS.load('particles-js', "{% static 'js/particles.json' %}", function () {
+        console.log("Particles.js loaded.");
+      });
+    });
+  </script>
+  <script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                // Does this cookie string begin with the name we want?
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+        fetch('/custom_logout/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            credentials: 'include',
+        }).then(response => {
+            if (response.redirected) {
+                window.location.href = response.url;
+            }
+        }).catch(error => console.error('Logout failed:', error));
+    });
+</script>
+
+</body>
+</html>

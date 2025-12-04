@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+{% block content %}
+<div class="container mt-5">
+  <h2>{{ project.title }}</h2>
+  <p><strong>Student:</strong> {{ project.student.username }}</p>
+  <p><strong>Tech Stack:</strong> {{ project.tech_stack }}</p>
+  <p><strong>Status:</strong> {{ project.status }}</p>
+  <p><strong>Description:</strong> {{ project.description }}</p>
+  <p><strong>Abstract:</strong> {{ project.abstract }}</p>
+  <p><strong>Submitted At:</strong> {{ project.created_at|date:"d M Y H:i" }}</p>
+
+  {% if project.file %}
+    <p><a href="{{ project.file.url }}" class="btn btn-sm btn-secondary" download>Download File</a></p>
+  {% endif %}
+
+  <hr>
+  <h4>Review Project</h4>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Submit Review</button>
+  </form>
+</div>
+{% endblock %}
+</div>

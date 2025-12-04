@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+{% block content %}
+<div class="container mt-5">
+  <div class="card mx-auto shadow" style="max-width: 500px;">
+    <div class="card-body text-center">
+      <img src="https://ui-avatars.com/api/?name={{ user.get_full_name|default:user.username }}&background=random" 
+           class="rounded-circle mb-3" width="100" height="100" alt="Profile Picture">
+
+      <h4 class="card-title">{{ user.get_full_name|default:user.username }}</h4>
+      <p class="card-text text-muted">{{ user.email }}</p>
+      <span class="badge bg-info text-dark">{{ user.role|capfirst }}</span>
+
+      <hr class="my-4">
+
+      <p class="mb-2"><strong>Username:</strong> {{ user.username }}</p>
+      <p class="mb-2"><strong>Date Joined:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+
+      <a href="#" class="btn btn-outline-primary mt-3">Edit Profile</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+</div>

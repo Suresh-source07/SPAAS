@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+{% block content %}
+  <div class="container mt-4">
+    <h2 class="mb-4">Give Feedback</h2>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">{{ project.title }}</h3>
+        <p><strong>Student:</strong> {{ project.student.username }}</p>
+        <p><strong>Abstract:</strong> {{ project.abstract }}</p>
+        <p><strong>Tech Stack:</strong> {{ project.tech_stack }}</p>
+        <p><strong>File:</strong> <a href="{{ project.file.url }}" target="_blank">Download</a></p>
+
+        <form method="post" class="mt-4">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-primary mt-3">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+</div>

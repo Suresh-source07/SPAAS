@@ -1,0 +1,21 @@
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: capitalize;
+  }
+  
+  .status-badge.pending {
+    background-color: #f0ad4e;
+  }
+  
+  .status-badge.approved {
+    background-color: #5cb85c;
+  }
+  
+  .status-badge.disapproved {
+    background-color: #d9534f;
+  }
+  

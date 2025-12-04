@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+  <div class="container mt-4">
+    <h2 class="mb-4">Review Pending Projects</h2>
+
+    {% if projects %}
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for project in projects %}
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">{{ project.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                  Submitted by: {{ project.student.username }}
+                </h6>
+                
+                <p class="card-text mb-2">
+                  <strong>Tech Stack:</strong> {{ project.tech_stack }} <br>
+                  <strong>Status:</strong>
+                  {% if project.status == "pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  {% elif project.status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                  {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% endif %}
+                </p>
+
+                {% if project.abstract %}
+                <div class="mb-2">
+                  <strong>Project Summary (AI-Generated):</strong>
+                  <div class="border rounded p-2 bg-light">{{ project.abstract }}</div>
+                </div>
+                {% endif %}
+
+                <details class="mb-2">
+                  <summary class="text-primary"><strong>Full Description</strong></summary>
+                  <div class="mt-2">{{ project.description }}</div>
+                </details>
+
+                {% if project.file %}
+                  <p><strong>Attachment:</strong> 
+                    <a href="{{ project.file.url }}" target="_blank">View File</a>
+                  </p>
+                {% endif %}
+
+                <a href="{% url 'give_feedback' project.id %}" class="btn btn-sm btn-outline-primary mt-2">Give Feedback</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info">No pending projects to review.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

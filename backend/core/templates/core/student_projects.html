@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">My Submitted Projects</h2>
+
+    <form method="get" class="row g-2 mb-4">
+      <div class="col-md-6">
+        <input type="text" name="q" class="form-control" placeholder="Search by title" value="{{ query }}">
+      </div>
+      <div class="col-md-4">
+        <select name="status" class="form-select">
+          <option value="">All Statuses</option>
+          <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+          <option value="approved" {% if status_filter == 'approved' %}selected{% endif %}>Approved</option>
+          <option value="rejected" {% if status_filter == 'rejected' %}selected{% endif %}>Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+      </div>
+    </form>
+    
+    {% if projects %}
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for project in projects %}
+          <div class="col">
+            <div class="card shadow-sm border-primary">
+              <div class="card-body">
+                <h5 class="card-title">{{ project.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Tech Stack: {{ project.tech_stack }}</h6>
+                <strong>Abstract:</strong> {{ project.abstract }}
+                <p class="text-muted"><small>Submitted on {{ project.created_at|date:"d M Y, H:i" }}</small></p>
+
+                <span class="badge 
+                  {% if project.status == 'approved' %} bg-success
+                  {% elif project.status == 'pending' %} bg-warning text-dark
+                  {% elif project.status == 'rejected' %} bg-danger
+                  {% endif %}">
+                  {{ project.status|capfirst }}
+                </span>
+
+                {% if project.feedback_set.all %}
+                  <div class="mt-3">
+                    <h6>Feedback:</h6>
+                    <ul class="list-group list-group-flush">
+                      {% for feedback in project.feedback_set.all %}
+                        <li class="list-group-item">
+                          {{ feedback.comments }}<br>
+                          <small class="text-muted">— {{ feedback.reviewer.username }} on {{ feedback.given_at|date:"d M Y, H:i" }}</small>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center">You haven't submitted any projects yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

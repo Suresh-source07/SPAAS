@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+<div class="container mt-4 z-1 position-relative" data-aos="fade-up" data-aos-duration="800">
+{% block content %}
+<div class="container mt-5">
+  <h2>Reviewer Dashboard</h2>
+
+  <div class="mb-3">
+    <a href="?status=pending" class="btn btn-warning btn-sm">Pending</a>
+    <a href="?status=approved" class="btn btn-success btn-sm">Approved</a>
+    <a href="?status=rejected" class="btn btn-danger btn-sm">Rejected</a>
+    <a href="{% url 'reviewer_dashboard' %}" class="btn btn-secondary btn-sm">Clear Filter</a>
+  </div>
+
+  <table class="table table-bordered shadow-sm">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Student</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for project in projects %}
+        <tr>
+          <td>{{ project.title }}</td>
+          <td>{{ project.student.username }}</td>
+          <td>{{ project.status }}</td>
+          <td>{{ project.created_at|date:"d M Y" }}</td>
+          <td>
+            <a href="{% url 'project_detail' project.id %}" class="btn btn-primary btn-sm">Review</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">No projects found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+</div>
